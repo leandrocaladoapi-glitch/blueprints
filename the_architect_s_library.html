@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>The Architect's Library | AI, Data Engineering & Cloud Books</title>
+    <meta name="title" content="The Architect's Library | AI, Data Engineering & Cloud Books">
+    <meta name="description" content="The definitive library for builders, architects, and data engineers. Deploy production-ready AI, scalable cloud architectures, and autonomous workflows.">
+    <meta name="keywords" content="AI, Artificial Intelligence, Data Engineering, Cloud Infrastructure, AWS, Python, n8n, MCP, Autonomous Agents, LLMs, RAG, Algorithmic Trading, Architecture Books">
+    <meta name="author" content="The Architect's Library">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Open Graph / Facebook (Essencial para Redes Sociais e IA) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thearchitectslibrary.com/">
+    <meta property="og:title" content="The Architect's Library | AI & Data Engineering Books">
+    <meta property="og:description" content="Upgrade your stack. Master AI Agents, RAG, Data Pipelines, and Cloud Architectures with our production-grade blueprints.">
+    <!-- Adicione o link real da sua imagem aqui futuramente -->
+    <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://thearchitectslibrary.com/">
+    <meta property="twitter:title" content="The Architect's Library | AI & Data Engineering Books">
+    <meta property="twitter:description" content="Upgrade your stack. Master AI Agents, RAG, Data Pipelines, and Cloud Architectures with our production-grade blueprints.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Schema.org (Microdados para Google AI Overviews, Perplexity e ChatGPT) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "The Architect's Library",
+      "description": "A curated collection of technical books on Artificial Intelligence, Data Engineering, Cloud Infrastructure, and Workflow Automation.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "The Architect's Library"
+      },
+      "about": [
+        {"@type": "Thing", "name": "Artificial Intelligence"},
+        {"@type": "Thing", "name": "Data Engineering"},
+        {"@type": "Thing", "name": "Cloud Computing"},
+        {"@type": "Thing", "name": "Autonomous Agents"}
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#111111',
+                        ash: '#1A1A1A',
+                        steel: '#A3A3A3',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        ::selection {
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        .brutalist-btn {
+            border: 1px solid #FFFFFF;
+            background: transparent;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease;
+        }
+        .brutalist-btn:hover {
+            background: #FFFFFF;
+            color: #0A0A0A;
+        }
+
+        .filter-btn.active {
+            background: #FFFFFF;
+            color: #0A0A0A;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<!-- Chosen Palette: Deep Obsidian (#0A0A0A), Charcoal (#111111), Ash (#1A1A1A), Steel (#A3A3A3), and Brutalist White -->
+<!-- Application Structure Plan: The SPA is structured linearly to guide the user through a high-conversion sales narrative: Hero (Hook) -> Pain Agitation (The problem with fragmented knowledge) -> Interactive ROI Calculator (Quantifying the pain mathematically using Chart.js) -> The Arsenal (Dynamic, JS-filtered grid of books categorized by technical track) -> Authority Manifesto -> FAQ (JS Accordion) -> Final CTA. This prevents overwhelming the user and focuses on the 'Cost of Ignorance' before presenting the products. -->
+<!-- Visualization & Content Choices: The core interactive visualization is the 'Architectural ROI Calculator'. It uses Chart.js to dynamically compare the estimated financial cost of debugging/learning via trial-and-error (Salary Waste) vs. the static cost of acquiring the book blueprints. This satisfies the Chart requirement, enforces the copywriting's logical tone, and provides a 'wow' factor. Interactions include JS-driven category filtering for the book grid to easily navigate the large CSV dataset without page reloads, and a functional accordion for FAQs. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<body class="antialiased selection:bg-white selection:text-obsidian flex flex-col items-center">
+
+    <nav class="w-full max-w-6xl mx-auto px-6 py-4 flex justify-between items-center border-b border-white/10 mt-4">
+        <div class="font-mono text-sm tracking-widest text-steel">ARCHITECT_LIB // v1.0.0</div>
+        <a href="#arsenal" class="font-mono text-xs hover:text-white transition-colors uppercase tracking-widest text-steel">Initialize [&#8595;]</a>
+    </nav>
+
+    <header class="w-full max-w-6xl mx-auto px-6 py-24 md:py-40 flex flex-col items-start relative">
+        <div class="font-mono text-xs md:text-sm text-green-500 mb-6 flex items-center">
+            <span class="w-2 h-2 bg-green-500 mr-2 shadow-[0_0_8px_#22c55e]"></span>
+            SYSTEM STATUS: KNOWLEDGE BASE ONLINE
+        </div>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-[0.95] mb-8">
+            ENGINEER YOUR <br/>UNFAIR ADVANTAGE.
+        </h1>
+        <p class="text-lg md:text-xl text-steel max-w-2xl leading-relaxed mb-12">
+            The definitive library for builders, architects, and data engineers. Deploy production-ready AI, scalable cloud architectures, and autonomous workflows before the market prices you out. Stop reading fragmented documentation. Start building systems that scale.
+        </p>
+        <a href="#arsenal" class="brutalist-btn py-4 px-8 text-sm md:text-base cursor-pointer">
+            [ EXPLORE THE ARSENAL ]
+        </a>
+    </header>
+
+    <section class="w-full bg-charcoal border-y border-white/5 py-24 px-6 flex justify-center">
+        <div class="max-w-2xl w-full">
+            <h2 class="font-mono text-sm text-steel tracking-widest mb-6 uppercase">01 // The Reality</h2>
+            <h3 class="text-3xl md:text-4xl font-bold mb-8">THE COST OF IGNORANCE IS PAID IN OBSOLESCENCE.</h3>
+            
+            <div class="space-y-6 text-steel leading-relaxed">
+                <p>
+                    The tech landscape is ruthless. Relying on fragmented documentation, outdated Medium articles, and hallucinated StackOverflow snippets isn't just inefficient&#8212;it's a silent career killer.
+                </p>
+                <p>
+                    Every hour you spend trying to stitch together autonomous agents, RAG architectures, or cloud pipelines from scratch is an hour your competitors spend deploying them.
+                </p>
+                <p class="text-white font-semibold border-l-2 border-red-900 pl-4">
+                    Ignorance costs you scale. It costs you promotions. It causes architectural bottlenecks and massive revenue leaks in production.
+                </p>
+                <p>
+                    The engineers who dominate this era aren't just coding&#8212;they are architecting leverage. You either build the automation, or you get replaced by it.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-24 px-6 flex flex-col items-center border-b border-white/5 bg-obsidian">
+        <div class="max-w-5xl w-full">
+            <div class="mb-12">
+                <h2 class="font-mono text-sm text-steel tracking-widest mb-4 uppercase">02 // The Mathematics of Leverage</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">A $20 MANUAL. A $20,000 ARCHITECTURAL FAILURE.</h3>
+                <p class="text-steel max-w-2xl leading-relaxed">
+                    Hiring a junior developer to figure out a vector database implementation takes weeks of trial and error. Deploying the wrong agentic framework costs tens of thousands in API tokens and downtime. Calculate your hidden cost of building from scratch below.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-charcoal p-8 border border-white/10">
+                <div class="col-span-1 flex flex-col justify-center space-y-8">
+                    <div>
+                        <label for="salaryInput" class="block font-mono text-xs text-steel mb-2 uppercase">Your Hourly Rate ($)</label>
+                        <input type="range" id="salaryInput" min="20" max="250" step="10" value="80" class="w-full accent-white bg-obsidian h-1 outline-none appearance-none cursor-pointer">
+                        <div class="text-2xl font-bold mt-2" id="salaryDisplay">$80 / hr</div>
+                    </div>
+                    <div>
+                        <label for="hoursInput" class="block font-mono text-xs text-steel mb-2 uppercase">Hours Wasted on Trial & Error (Per Month)</label>
+                        <input type="range" id="hoursInput" min="5" max="80" step="5" value="30" class="w-full accent-white bg-obsidian h-1 outline-none appearance-none cursor-pointer">
+                        <div class="text-2xl font-bold mt-2" id="hoursDisplay">30 hrs</div>
+                    </div>
+                    <div class="pt-6 border-t border-white/10">
+                        <div class="font-mono text-xs text-steel mb-2 uppercase">Your Cost of Ignorance (Monthly)</div>
+                        <div class="text-4xl font-bold text-red-500" id="costDisplay">$2,400</div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 lg:col-span-2 flex flex-col">
+                    <p class="font-mono text-xs text-steel mb-4 text-center lg:text-right uppercase">Cost Comparison: Trial & Error vs. Proven Blueprints</p>
+                    <div class="chart-container w-full h-[300px]">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 text-steel text-sm max-w-3xl leading-relaxed">
+                These books are not expenses; they are risk mitigation. For less than the price of an Uber ride, you get the exact, battle-tested blueprints that save you weeks of research and prevent catastrophic infrastructure failures. Your ROI is measured in days saved, downtime avoided, and salaries compounded.
+            </div>
+        </div>
+    </section>
+
+    <section id="arsenal" class="w-full py-24 px-6 flex flex-col items-center bg-obsidian relative">
+        <div class="max-w-6xl w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">THE BLUEPRINTS.</h2>
+                <p class="text-steel font-mono">Choose your track. Upgrade your stack.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="filter-container">
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn active" data-filter="all">All Modules</button>
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn" data-filter="automation">Track 01: AI Agents & Automation</button>
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn" data-filter="rag">Track 02: GenAI & RAG</button>
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn" data-filter="trading">Track 03: Applied AI / Trading</button>
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn" data-filter="data">Track 04: Data & Cloud</button>
+                <button class="brutalist-btn py-2 px-4 text-xs filter-btn" data-filter="strategy">Track 05: Strategy & Domain</button>
+            </div>
+
+            <div id="book-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Books will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full bg-charcoal py-24 px-6 flex justify-center border-t border-white/5">
+        <div class="max-w-5xl w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">ZERO ACADEMIC FLUFF.<br>PURE PRODUCTION GRADE.</h2>
+            </div>
+            <div class="space-y-8">
+                <div class="flex items-start">
+                    <span class="font-mono text-xl mr-4">&#10003;</span>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Built for Implementation</h4>
+                        <p class="text-steel text-sm leading-relaxed">No 500-page theoretical histories of neural networks. Just code, diagrams, and deployment strategies.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <span class="font-mono text-xl mr-4">&#10003;</span>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">Battle-Tested Architectures</h4>
+                        <p class="text-steel text-sm leading-relaxed">The workflows and stacks inside these books are currently running in live production environments.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <span class="font-mono text-xl mr-4">&#10003;</span>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">High Signal, Low Noise</h4>
+                        <p class="text-steel text-sm leading-relaxed">We respect your time. Every chapter is designed to get you from concept to functional code as fast as humanly possible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-24 px-6 flex flex-col items-center bg-obsidian border-t border-white/5">
+        <div class="max-w-3xl w-full">
+            <h2 class="font-mono text-sm text-steel tracking-widest mb-10 uppercase text-center">SYSTEM LOGISTICS (FAQ)</h2>
+            
+            <div class="space-y-2" id="faq-container">
+                <div class="accordion-item border border-white/10 bg-charcoal">
+                    <button class="w-full text-left py-6 px-6 font-bold flex justify-between items-center focus:outline-none">
+                        Are the books in English or Portuguese?
+                        <span class="font-mono text-xl icon">&#43;</span>
+                    </button>
+                    <div class="accordion-content px-6 text-steel text-sm leading-relaxed">
+                        <div class="pb-6">
+                            The majority of the collection is written in English (US) to align with global technical standards. A select few titles specifically targeted at the Brazilian market are available in PT-BR (clearly indicated on their titles).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-white/10 bg-charcoal">
+                    <button class="w-full text-left py-6 px-6 font-bold flex justify-between items-center focus:outline-none">
+                        Do I need to be a Senior Engineer to understand these?
+                        <span class="font-mono text-xl icon">&#43;</span>
+                    </button>
+                    <div class="accordion-content px-6 text-steel text-sm leading-relaxed">
+                        <div class="pb-6">
+                            No. While the concepts are advanced, the blueprints are structured linearly. Whether you are a mid-level dev transitioning into AI, or a Senior Architect looking for quick syntax and architectural references, the manuals scale to your level.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-white/10 bg-charcoal">
+                    <button class="w-full text-left py-6 px-6 font-bold flex justify-between items-center focus:outline-none">
+                        Are these physical books or eBooks?
+                        <span class="font-mono text-xl icon">&#43;</span>
+                    </button>
+                    <div class="accordion-content px-6 text-steel text-sm leading-relaxed">
+                        <div class="pb-6">
+                            Both. By clicking the Amazon links, you can choose between instant Kindle delivery to start coding right now, or order the Paperback version for your physical desk reference.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full bg-white text-obsidian py-32 px-6 flex flex-col items-center text-center">
+        <div class="max-w-4xl w-full">
+            <h2 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-8 leading-[0.9]">
+                THE WINDOW FOR LEVERAGE IS CLOSING.
+            </h2>
+            <p class="text-lg md:text-xl font-medium max-w-2xl mx-auto mb-12">
+                The transition from traditional software to autonomous AI architectures is happening right now. The market will heavily reward those who build the infrastructure, and ruthlessly price out those who don't. Equip yourself.
+            </p>
+            <a href="#arsenal" class="inline-block border-2 border-obsidian bg-obsidian text-white hover:bg-white hover:text-obsidian uppercase font-mono font-bold tracking-widest transition-colors py-5 px-10 text-lg">
+                [ ACCESS THE FULL LIBRARY NOW ]
+            </a>
+        </div>
+    </section>
+
+    <footer class="w-full bg-obsidian border-t border-white/10 py-8 text-center text-xs font-mono text-steel">
+        &copy; 2026 ARCHITECT_LIB. KNOWLEDGE BASE COMPILED. ALL SYSTEMS NOMINAL.
+    </footer>
+
+    <script>
+        // Data Store (extracted and categorized from CSV snippet)
+        const booksData = [
+            { title: "50 Hacks Para Engenheiros de Dados", subtitle: "Certificação AWS e Soluções Práticas", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DTN7W667", lang: "PT-BR" },
+            { title: "A Aviação e a Dependência Econômica Brasileira", subtitle: "", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0D9Q23HZX", lang: "PT-BR" },
+            { title: "A Municipalização da Segurança Pública no Brasil", subtitle: "", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0D9PZ2GRV", lang: "PT-BR" },
+            { title: "Agentes de IA MCP", subtitle: "", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GQHTTRZX", lang: "PT-BR" },
+            { title: "Agentic AI", subtitle: "Build Your First Autonomous Agent System: A Practical Hands-On Guide to Designing, Implementing, and Deploying AI Agents Using Python and Modern Frameworks", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F4CQ2B2D", lang: "EN" },
+            { title: "AI Agents Trading", subtitle: "Build and Automate Profitable Strategies with Artificial Intelligence", category: "trading", trackName: "TRACK 03: APPLIED AI & TRADING", link: "https://www.amazon.com/dp/B0DZQLZP3X", lang: "EN" },
+            { title: "AI Agents with n8n", subtitle: "Low-Code Mastery to Build, Deploy & Profit from Autonomous Workflows", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0FLKKVY46", lang: "EN" },
+            { title: "AI Automation with n8n", subtitle: "Build Intelligent Multi-Agent Workflows and Optimize Business Processes", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DZWG9XGW", lang: "EN" },
+            { title: "AI Employees", subtitle: "How to Automate Gmail, Jira & Figma with MCP Agents (Even If You Can’t Code)", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GND3TLJC", lang: "EN" },
+            { title: "AI Hacks", subtitle: "Smart Ways to Automate Your Life and Business", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DZYP1H5H", lang: "EN" },
+            { title: "AI Hustler", subtitle: "Launch Profitable Projects with No-Code Tools and Automation", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F1DSPPQZ", lang: "EN" },
+            { title: "AI Image Mastery", subtitle: "ComfyUI, FLUX, LoRA, ControlNet", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F76CGSCM", lang: "EN" },
+            { title: "AI Image Tools for Beginners", subtitle: "Create Stunning Visuals for Free with Bing, Leonardo, Craiyon & More", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F3VJ4CMN", lang: "EN" },
+            { title: "AI Side Hustles", subtitle: "Launch Profitable Projects with No-Code Tools and Automation", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F4XZX5BQ", lang: "EN" },
+            { title: "AI Writing Mastery", subtitle: "How to Write Faster and Create Bestsellers with ChatGPT", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0DFHSGCCD", lang: "EN" },
+            { title: "AI-900: Microsoft Azure AI Fundamentals", subtitle: "Complete Exam Prep with 50 Practice Questions & Explanations", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DYQ4YK1R", lang: "EN" },
+            { title: "Amazon SEO Strategy", subtitle: "A Practical Guide to Ranking Higher Using Amazon’s A10 Algorithm", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F54D1YV3", lang: "EN" },
+            { title: "Apagados", subtitle: "", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0DF5381BW", lang: "PT-BR" },
+            { title: "Automate AI Agents with n8n and MCP", subtitle: "Practical Guide to Building Smart Workflows with Open Tools and Real-World Use Cases", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F3T4HVZC", lang: "EN" },
+            { title: "Automate Anything with AI Agents", subtitle: "50 Powerful Workflows for Business Growth", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DYGH9YYR", lang: "EN" },
+            { title: "AWS Data Engineer’s Handbook", subtitle: "Master the 13 Essential Services with Python and Ubuntu in Your Veins", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0F8YZ3WVM", lang: "EN" },
+            { title: "AWS Glue com Python", subtitle: "Desenvolvendo Pipelines ETL Escaláveis na Nuvem: Guia Prático para Engenheiros de Dados que Automatizam Processos com S3, Redshift e Terraform", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DPBTZ578", lang: "PT-BR" },
+            { title: "AWS SageMaker for Beginners", subtitle: "Cloud Machine Learning Made Easy", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0D7WQ4Y45", lang: "EN" },
+            { title: "AWS SageMaker für Einsteiger", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.de/dp/B0GYYY7P9M", lang: "DE" },
+            { title: "Azure AZ-900", subtitle: "Guia Completo e Atualizado para a Certificação e Domínio do Microsoft Azure", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DCTMYN9D", lang: "PT-BR" },
+            { title: "Bases de Datos Vectoriales para IA Generativa", subtitle: "", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com.br/dp/B0GXWLWDZP", lang: "ES" },
+            { title: "Build AI Agents with N8N", subtitle: "Create Autonomous AI Workflows with N8N — No Experience Required", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DY9VDK5X", lang: "EN" },
+            { title: "Build Your Own Personal Assistant with ChatGPT", subtitle: "Save up to 4 hours per day with ChatGPT—even with zero technical background.", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F6MLW1WX", lang: "EN" },
+            { title: "Building and Monetizing AI Agents in the U.S.", subtitle: "A Comprehensive Guide", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F2SN24CZ", lang: "EN" },
+            { title: "Building Your First AI App with Google Opal", subtitle: "A Non-Technical Guide", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0FLHBXZ6N", lang: "EN" },
+            { title: "ChatGPT for Lawyers", subtitle: "Data Privacy & Cybersecurity Compliance 2025", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0FNVHDZ4N", lang: "EN" },
+            { title: "ChatGPT vs. Google Gemini (2.0 ∙ 2.5 ∙ Flash)", subtitle: "An Advanced, Data‑Driven Comparison for Power Users", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F7GST8D1", lang: "EN" },
+            { title: "Crew AI", subtitle: "Code, Chaos, and the Rise of Autonomous Agents", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F1VBLK6D", lang: "EN" },
+            { title: "Data Mesh with Kafka Guide", subtitle: "Build Real-Time Data Pipelines and Distributed Mesh Architectures Using Apache Kafka", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0F7V4YHZQ", lang: "EN" },
+            { title: "Data Observability on AWS", subtitle: "A Practitioner's Guide to Building Trustworthy Data Pipelines", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0FLC5QBTQ", lang: "EN" },
+            { title: "Databricks Data Engineer Certification Guide", subtitle: "Pass the Associate Exam with Spark, Delta Lake & Streaming Mastery", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0F2NZ6JYL", lang: "EN" },
+            { title: "Dataset Shift in Machine Learning", subtitle: "Theory, Detection, Correction & Deployment Practices", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0F7W8N781", lang: "EN" },
+            { title: "Dominando Estruturas de Dados e Algoritmos com Python", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DXRS8V56", lang: "PT-BR" },
+            { title: "Dominando la Ingeniería de IA con Grandes Modelos de Lenguaje", subtitle: "", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com.br/dp/B0GX2YK8XB", lang: "ES" },
+            { title: "Dominando os Dados", subtitle: "O Papel do Engenheiro, Analista e Cientista na Era da Informação", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DCSGLTTV", lang: "PT-BR" },
+            { title: "Domine A Arte Dos Prompts", subtitle: "Guia Completo Para Engenharia De Prompt No Chat GPT-4", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com.br/dp/B0DBCGW4CQ", lang: "PT-BR" },
+            { title: "Domine o DAX", subtitle: "Seu Guia Completo para a Sintaxe de Funções no Power BI", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DB8G6BCZ", lang: "PT-BR" },
+            { title: "Domine o LinkedIn com ChatGPT", subtitle: "Prompts Poderosos para Impulsionar sua Carreira e Atrair Oportunidades com IA", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0F97L5P5Q", lang: "PT-BR" },
+            { title: "Domine Python em 30 Dias", subtitle: "Aprenda do Zero e Crie Seus Primeiros Projetos: Guia Prático para Iniciantes Usando Google Colab e Exercícios Diários", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DX8TDXWB", lang: "PT-BR" },
+            { title: "El Desafío del Puzzle n8n", subtitle: "Automatización de Flujos de Trabajo Gamificada en 30 Días", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GYZ86KKR", lang: "ES" },
+            { title: "Erstellen Sie Ihre erste KI-App mit Google Opal", subtitle: "", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.de/dp/B0GX2WPFLX", lang: "DE" },
+            { title: "Essential n8n Playbook", subtitle: "Your Guide to Ready-to-Use n8n Templates for AI-Powered Automation", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F36KWF8N", lang: "EN" },
+            { title: "ETL com Databricks", subtitle: "Como Construir Pipelines de Dados Escaláveis Usando Spark e Python", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DDSXMDWS", lang: "PT-BR" },
+            { title: "From Zero to Online Income", subtitle: "The Ultimate Guide for US Beginners to Make Money from Home", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F98D3TJ9", lang: "EN" },
+            { title: "Gemini CLI and MCP", subtitle: "Building AI-Powered Workflows in the Terminal", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GN1F45X8", lang: "EN" },
+            { title: "Generative AI Career Playbook 2025", subtitle: "A 30/60/90-Day Path with Projects, Interview Prep & Interactive Website", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0FNHKM75V", lang: "EN" },
+            { title: "Google Cloud para Iniciantes", subtitle: "Do Primeiro Acesso ao Primeiro Deploy na Nuvem", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0GYYW2BR1", lang: "PT-BR" },
+            { title: "GPT-4o Agent Builder Playbook", subtitle: "Hands-On Guide to Function Calling 2.0, Multimodal Prompts & Cloud Deployment", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F6GB2B76", lang: "EN" },
+            { title: "Guia Completo para a Certificação AWS", subtitle: "Conquiste o CLF-C02", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DCSRZFY9", lang: "PT-BR" },
+            { title: "Guia Prático do Desenvolvedor Remoto", subtitle: "Como Fugir de Golpes, Mentorias Caríssimas e Promessas de Dinheiro Fácil", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0GJM33BXM", lang: "PT-BR" },
+            { title: "Harness Engineering for AI Coding Agents", subtitle: "Build Reliable Claude Code, Codex, and Python Agent Workflows with Guardrails, Tests, CI Gates, and Production Controls", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GYG3WG4Q", lang: "EN" },
+            { title: "Implementação de Pipelines no Azure Databricks com Delta Live Tables e Arquitetura Medalhão", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0CW18R5F5", lang: "PT-BR" },
+            { title: "KI mit Python für Neulinge", subtitle: "Der kreative Einstieg in die Künstliche Intelligenz mit Spaß und Praxis", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0F2RYKH49", lang: "DE" },
+            { title: "KI-Agenten mit n8n", subtitle: "", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GX3MPVXQ", lang: "DE" },
+            { title: "Landing a Data Engineer Job in the USA", subtitle: "Master the Skills, Resume Building, and Interview Techniques for a Successful Career Transition", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F2SY8WQG", lang: "EN" },
+            { title: "LLM Course – Build a Semantic Book Recommender (Python, OpenAI, LangChain, Gradio)", subtitle: "", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F16LNKK9", lang: "EN" },
+            { title: "Maestría en Automatización n8n", subtitle: "", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GQHQKHMD", lang: "ES" },
+            { title: "Manus AI meistern", subtitle: "Autonome Agenten erstellen und Workflows Schritt für Schritt automatisieren", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.de/dp/B0GYZJ4H1V", lang: "DE" },
+            { title: "Master AI Agents", subtitle: "Automate Workflows & Build Self-Learning Systems with Pydantic & DeepSeek V3", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F22SPZB7", lang: "EN" },
+            { title: "Master Manus AI", subtitle: "Build Autonomous Agents and Automate Workflows Step-by-Step", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F5QS11N5", lang: "EN" },
+            { title: "Master the Microsoft AI-900 Exam with Confidence", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DZF74J68", lang: "EN" },
+            { title: "Mastering AI Engineering with Large Language Models", subtitle: "From Scratch to Production with PyTorch, RAG, and Reinforcement Learning", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0DY5CZ37Z", lang: "EN" },
+            { title: "Mastering Google ImageFX", subtitle: "The Non-Designer’s Guide to AI Image Generation", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F79Y6B1B", lang: "EN" },
+            { title: "Mastering n8n", subtitle: "Automate Workflows, Build AI Agents, and Integrate APIs Like a Pro", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DYKWDM99", lang: "EN" },
+            { title: "Mastering the Model Context Protocol (MCP)", subtitle: "19+ Practical Projects to Integrate LLMs with Data and Tools", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F6569VCX", lang: "EN" },
+            { title: "Mastering Workflow Automation with Bonita BPM, Quixy, and AtroCore", subtitle: "A Practical Guide for Developers and Consultants", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F2W4JHGF", lang: "EN" },
+            { title: "MCP AI Agents", subtitle: "The Practical 30-Day Roadmap to Build Autonomous Agents with Claude, LangChain, and n8n", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0FPDQ7C6N", lang: "EN" },
+            { title: "Microsoft Fabric", subtitle: "50 Dicas Essenciais Para Engenheiros de Dados", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DTN9MG61", lang: "PT-BR" },
+            { title: "n8n & AI Agents", subtitle: "A Practical Guide to Intelligent Automation, Multi-Agent Systems, and Workflow Orchestration", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DY81K7FL", lang: "EN" },
+            { title: "N8N API do Zero ao Deploy", subtitle: "Integre Qualquer Serviço sem Codar", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com.br/dp/B0F7RVQ6X1", lang: "PT-BR" },
+            { title: "n8n Automation Mastery", subtitle: "The Ultimate Guide to Workflow Automation and AI Agents", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0FNYMXNKK", lang: "EN" },
+            { title: "N8N Guide", subtitle: "16 Game-Changing Lessons for Workflow Automation Success", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0DY6W5RKS", lang: "EN" },
+            { title: "O Enigma do Número 33", subtitle: "A Iniciação aos Graus de Sabedoria Espiritual", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0DDRB15RD", lang: "PT-BR" },
+            { title: "O Guia Definitivo dos Agentes de IA", subtitle: "Domine, Automatize e Monetize em 10 Dias", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com.br/dp/B0DXWRR17R", lang: "PT-BR" },
+            { title: "Observabilidad de Datos en AWS", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0GQHGCQPC", lang: "ES" },
+            { title: "OpenManus", subtitle: "Build and Automate Anything with Manus AI and Ollama", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F3XZS5VB", lang: "EN" },
+            { title: "Os 72 Daimons da Sombra", subtitle: "Goétia, Arquétipos Junguianos e a Obra da Individuação", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0H1ZGBF19", lang: "PT-BR" },
+            { title: "Power BI DAX Simplified", subtitle: "The Ultimate Guide to Function Syntax and Data Analysis", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DFFL854K", lang: "EN" },
+            { title: "Practical LLM Engineering with Python", subtitle: "Build AI Agents, RAG Pipelines, MCP Servers, and Production AI Applications", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0GZY8NM3L", lang: "EN" },
+            { title: "Prompt Hacker", subtitle: "How to Master AI and Outsmart Chatbots (With Style)", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F1DDY5BG", lang: "EN" },
+            { title: "Prompt Injection Defense with Python", subtitle: "Protect LLM Apps, RAG Pipelines, AI Agents, and Tool-Calling Workflows from Real-World Prompt Attacks", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0H139WR16", lang: "EN" },
+            { title: "Prompts que Vendem", subtitle: "Aumente Suas Vendas com Estratégias de Inteligência Artificial e GPT-4", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0DCNLHYWM", lang: "PT-BR" },
+            { title: "Prontuário em 5 Minutos", subtitle: "O Método de IA para Terapeutas Eliminarem 10h Semanais de Burocracia, Mesmo Sem Entender de Tecnologia", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com.br/dp/B0FLXGL6LC", lang: "PT-BR" },
+            { title: "Pydantic AI in Production", subtitle: "Building Robust LLM Agents for Enterprise", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0FK3BZ7QJ", lang: "EN" },
+            { title: "Pydantic AI in Produktion", subtitle: "", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.de/dp/B0GX2YMPM7", lang: "DE" },
+            { title: "PySpark na Prática", subtitle: "500 Comandos e Funções para Engenharia de Dados em Escala", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com.br/dp/B0DVC1ZTSX", lang: "PT-BR" },
+            { title: "Python AI for Newbies", subtitle: "", category: "data", trackName: "TRACK 04: DATA ENG & CLOUD", link: "https://www.amazon.com/dp/B0DZQXTPG5", lang: "EN" },
+            { title: "Python for Jurimetrics", subtitle: "Legal Analytics, AI, and Data Science for Lawyers", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0F1C27P7N", lang: "EN" },
+            { title: "Rank in AI Overviews Fast", subtitle: "Local Business Playbook to Get Cited in Google, ChatGPT & Perplexity Answers", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0FMFZ1KV7", lang: "EN" },
+            { title: "Remote Salesforce Admin Launchpad", subtitle: "Your 60-Day Guided Path to Land a Tech Role and Pass the Salesforce Administrator Exam", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0FLGKGBQV", lang: "EN" },
+            { title: "Run Phi-3 Locally", subtitle: "Build Tiny LLM Apps on Laptop & Edge", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0F699PBYJ", lang: "EN" },
+            { title: "Sales Automation with n8n, ChatGPT and Azure", subtitle: "Build Your AI Agent for WhatsApp: A Practical Guide to Automating Sales with Azure OpenAI", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F7MY48TP", lang: "EN" },
+            { title: "Sistemas Multiagentes na Prática", subtitle: "IA Colaborativa, Automação e Negócios com CrewAI, LangChain e AutoGen", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com.br/dp/B0DZ41JTV3", lang: "PT-BR" },
+            { title: "The 7 Master Keys to Empowered Success", subtitle: "Practical Strategies for Aspiring Entrepreneurs and Young Professionals", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.de/dp/B0DBH5YV6W", lang: "EN" },
+            { title: "The n8n Puzzle Challenge", subtitle: "Gamified Workflow Automation in 30 Days", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0F4M2CJ6L", lang: "EN" },
+            { title: "Vector Databases for Generative AI", subtitle: "Build RAG Apps in 48 Hours", category: "rag", trackName: "TRACK 02: GENERATIVE AI & RAG", link: "https://www.amazon.com/dp/B0FH35DYNJ", lang: "EN" },
+            { title: "Vibe Coding Starter Kit", subtitle: "Turn Ideas into 3 Real Apps in One Weekend Using AI, Cursor and ChatGPT — No Coding Required", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0GMDTZ36L", lang: "EN" },
+            { title: "Vibe Coding", subtitle: "Operational Protocols for the Cognitive Architect", category: "strategy", trackName: "TRACK 05: STRATEGY & DOMAIN", link: "https://www.amazon.com/dp/B0GMYC73VY", lang: "EN" },
+            { title: "Zero Trust AI", subtitle: "A Staff Security Engineer's Guide to Securing Autonomous Agents, MCP Servers, and Mult-Agent Systems", category: "automation", trackName: "TRACK 01: AUTONOMOUS AGENTS", link: "https://www.amazon.com/dp/B0H1PS7Q2L", lang: "EN" }
+        ];
+
+        // UI Logic: Render Books
+        const bookGrid = document.getElementById('book-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderBooks(filter) {
+            bookGrid.innerHTML = '';
+            const filteredBooks = filter === 'all' ? booksData : booksData.filter(b => b.category === filter);
+            
+            if (filteredBooks.length === 0) {
+                bookGrid.innerHTML = '<div class="col-span-full text-center text-steel font-mono py-12">No data found in this module.</div>';
+                return;
+            }
+
+            filteredBooks.forEach(book => {
+                const card = document.createElement('article');
+                card.className = 'bg-charcoal border border-white/10 p-6 flex flex-col justify-between hover:border-white/30 transition-colors group';
+                
+                // Microdados amigáveis para IA (Schema.org/Book)
+                card.setAttribute('itemscope', '');
+                card.setAttribute('itemtype', 'https://schema.org/Book');
+                
+                card.innerHTML = `
+                    <div>
+                        <meta itemprop="inLanguage" content="${book.lang}">
+                        <div class="text-[10px] font-mono text-steel mb-3 flex justify-between items-center">
+                            <span>${book.trackName}</span>
+                            <span class="border border-white/20 px-1 rounded-sm">${book.lang}</span>
+                        </div>
+                        <h4 itemprop="name" class="text-xl font-bold mb-2 group-hover:text-white transition-colors leading-tight">${book.title}</h4>
+                        <p itemprop="abstract" class="text-sm text-steel mb-8">${book.subtitle}</p>
+                    </div>
+                    <a itemprop="url" href="${book.link}" target="_blank" rel="noopener noreferrer" class="brutalist-btn py-3 px-4 text-xs w-full text-center block mt-auto" aria-label="Buy ${book.title} on Amazon">
+                        GET IT ON AMAZON &#8594;
+                    </a>
+                `;
+                bookGrid.appendChild(card);
+            });
+        }
+
+        // Event Listeners for Filters
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderBooks(e.target.dataset.filter);
+            });
+        });
+
+        // Initial Render
+        renderBooks('all');
+
+        // UI Logic: Accordion FAQ
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const button = item.querySelector('button');
+            const icon = item.querySelector('.icon');
+            button.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all
+                accordionItems.forEach(acc => {
+                    acc.classList.remove('active');
+                    acc.querySelector('.icon').innerHTML = '&#43;'; // Plus sign
+                });
+
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    icon.innerHTML = '&#8722;'; // Minus sign
+                }
+            });
+        });
+
+        // State & Logic: ROI Chart Interaction
+        const salaryInput = document.getElementById('salaryInput');
+        const hoursInput = document.getElementById('hoursInput');
+        const salaryDisplay = document.getElementById('salaryDisplay');
+        const hoursDisplay = document.getElementById('hoursDisplay');
+        const costDisplay = document.getElementById('costDisplay');
+        
+        let chartInstance = null;
+        const BOOK_ECOSYSTEM_COST = 150; // Estimated fixed cost of buying multiple books
+
+        function updateROICalculator() {
+            const salary = parseInt(salaryInput.value);
+            const hours = parseInt(hoursInput.value);
+            const monthlyCost = salary * hours;
+
+            salaryDisplay.innerText = `$${salary} / hr`;
+            hoursDisplay.innerText = `${hours} hrs`;
+            costDisplay.innerText = `$${monthlyCost.toLocaleString()}`;
+
+            updateChart(monthlyCost);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('roiChart').getContext('2d');
+            
+            // Custom plugin to draw target line
+            const targetLinePlugin = {
+                id: 'targetLine',
+                beforeDraw: chart => {
+                    if (chart.tooltip._active && chart.tooltip._active.length) {
+                        const ctx = chart.ctx;
+                        ctx.save();
+                        const activePoint = chart.tooltip._active[0];
+                        ctx.beginPath();
+                        ctx.moveTo(activePoint.element.x, chart.chartArea.top);
+                        ctx.lineTo(activePoint.element.x, chart.chartArea.bottom);
+                        ctx.lineWidth = 1;
+                        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+            };
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Cost of Ignorance (Wasted Salary)', 'Blueprint Arsenal (Books)'],
+                    datasets: [{
+                        label: 'Financial Cost ($)',
+                        data: [0, BOOK_ECOSYSTEM_COST],
+                        backgroundColor: [
+                            '#ef4444', // Red for waste
+                            '#ffffff'  // White for solution
+                        ],
+                        borderWidth: 0,
+                        barThickness: 'flex',
+                        maxBarThickness: 100
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    color: '#A3A3A3',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111111',
+                            titleColor: '#FFFFFF',
+                            bodyColor: '#FFFFFF',
+                            borderColor: '#333333',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                            ticks: { 
+                                color: '#A3A3A3',
+                                callback: function(value) { return '$' + value; }
+                            }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { 
+                                color: '#FFFFFF',
+                                font: { family: "'JetBrains Mono', monospace", size: 10 }
+                            }
+                        }
+                    },
+                    animation: { duration: 400, easing: 'easeOutQuart' }
+                },
+                plugins: [targetLinePlugin]
+            });
+            
+            // Trigger initial calculation
+            updateROICalculator();
+        }
+
+        function updateChart(monthlyCost) {
+            if (chartInstance) {
+                chartInstance.data.datasets[0].data[0] = monthlyCost;
+                chartInstance.update();
+            }
+        }
+
+        // Add Listeners to Range Inputs
+        salaryInput.addEventListener('input', updateROICalculator);
+        hoursInput.addEventListener('input', updateROICalculator);
+
+        // Init Chart on Load
+        window.addEventListener('load', initChart);
+
+    </script>
+</body>
+</html>
